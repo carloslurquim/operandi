@@ -1,0 +1,19 @@
+{
+	"name": "template-documentation-site",
+	"private": true,
+	"version": "0.1.0",
+	"description": "Formatting and validation tools for the template documentation site.",
+	"scripts": {
+		"format": "prettier --write . ../README.md ../CHANGELOG.md ../docs ../assets/brand/README.md ../.github/dependabot.yml ../.github/workflows/ci.yml ../.github/workflows/pages.yml",
+		"format:check": "prettier --check . ../README.md ../CHANGELOG.md ../docs ../assets/brand/README.md ../.github/dependabot.yml ../.github/workflows/ci.yml ../.github/workflows/pages.yml",
+		"lint": "html-validate index.html && stylelint \"assets/**/*.css\" && node --check assets/site.js",
+		"test": "node --test tests/*.test.mjs",
+		"check": "npm run format:check && npm run lint && npm test"
+	},
+	"devDependencies": {
+		"html-validate": "11.27.0",
+		"prettier": "3.9.6",
+		"stylelint": "18.2.0",
+		"stylelint-config-standard": "41.1.0"
+	}
+}

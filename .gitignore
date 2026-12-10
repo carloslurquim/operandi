@@ -1,0 +1,91 @@
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+._*
+*~
+
+# Editors
+.idea/
+.vscode/
+!.vscode/extensions.json
+*.swp
+*.swo
+*.iml
+
+# Logs and temporary files
+*.log
+*.tmp
+.tmp/
+tmp/
+temp/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# JavaScript / TypeScript
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.next/
+.nuxt/
+.turbo/
+
+# Rust
+/target/
+
+# Go
+*.test
+go.work
+
+# Java / Kotlin
+*.class
+*.jar
+*.war
+.gradle/
+
+# .NET
+[Bb]in/
+[Oo]bj/
+.vs/
+
+# Ruby
+.bundle/
+vendor/bundle/
+
+# PHP
+vendor/
+.phpunit.result.cache
+
+# C / C++
+*.o
+*.obj
+*.so
+*.dll
+*.exe
+
+# Build and coverage output
+build/
+dist/
+out/
+coverage/

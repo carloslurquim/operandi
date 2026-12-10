@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Carlos Lurqui monogram</title>
+  <rect width="128" height="128" rx="24" fill="#18191E"/>
+  <path d="M82 24H52C36.536 24 24 36.536 24 52v24c0 15.464 12.536 28 28 28h30" fill="none" stroke="#F4F4FF" stroke-width="12" stroke-linecap="square"/>
+  <path d="M64 50v40h40" fill="none" stroke="#0074FF" stroke-width="12" stroke-linecap="square"/>
+</svg>

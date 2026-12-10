@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Set up Go for actionlint
+        uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          cache: false
+      - name: Set up Node for the documentation site
+        if: ${{ github.repository == 'carloslurquim/template' }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - name: Install shell validators
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes shellcheck yamllint
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          go install mvdan.cc/sh/v3/cmd/shfmt@v3.14.1
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Check shell syntax and style
+        run: |
+          mapfile -d '' shell_files < <(
+            find scripts tests -type f -name '*.sh' -print0
+          )
+          for shell_file in "${shell_files[@]}"; do
+            bash -n "$shell_file"
+          done
+          shellcheck -x "${shell_files[@]}"
+          shfmt -d -i 0 -ci "${shell_files[@]}"
+      - name: Validate the documentation site
+        if: ${{ github.repository == 'carloslurquim/template' }}
+        working-directory: template-site
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run check
+      - name: Run script tests
+        run: bash tests/run.sh
+      - name: Validate workflows
+        run: scripts/maintenance/workflow-check.sh --strict
+      - name: Validate Dependabot configuration
+        if: ${{ github.repository == 'carloslurquim/template' }}
+        run: |
+          yamllint --strict -d \
+            '{extends: relaxed, rules: {truthy: {check-keys: false}, line-length: disable}}' \
+            .github/dependabot.yml
+      - name: Inspect repository
+        run: scripts/maintenance/repo-check.sh --skip-workflows
