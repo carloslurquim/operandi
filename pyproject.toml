@@ -3,7 +3,7 @@ requires = ["setuptools>=75.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pyoperandi"
+name = "operandi"
 version = "1.0.0"
 description = "A modular Python framework for building, executing and managing command-line applications."
 readme = "README.md"

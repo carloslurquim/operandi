@@ -42,7 +42,7 @@ from .exceptions import (
     WorkflowExecutionError,
 )
 
-__version__ = "1.0.1"
+__version__ = "1.0.0"
 console = _console_module.console
 
 __all__ = [
