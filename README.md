@@ -25,7 +25,7 @@
   </a>
 </p>
 
-provides typed command parameters, environment defaults, validation, prompts and Bash
+Operandi provides typed command parameters, environment defaults, validation, prompts and Bash
 completion. Its execution API runs functions, tasks and sequential workflows with shared context
 and structured results. A separate console API handles terminal messages and presentation.
 
@@ -102,7 +102,7 @@ See [Execution](docs/execution.md) for workflow, retry, timeout, cancellation an
 - [Execution](docs/execution.md): describes results, workflow policies and cancellation semantics.
 - [Architecture](docs/architecture.md): explains parser and execution boundaries.
 - [Development](docs/development.md): lists setup and validation commands, with links to
-  [repository conventions](docs/conventions.md): and [maintenance scripts](docs/scripts.md).
+  [repository conventions](docs/conventions.md) and [maintenance scripts](docs/scripts.md).
 - [Repository structure](docs/structure.md): describes the package and tooling layout.
 - [Changelog](CHANGELOG.md).
 
