@@ -14,6 +14,15 @@
   <a href="LICENSE">
     <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0074FF.svg">
   </a>
+  <a href="https://pypi.org/project/operandi/">
+    <img alt="PyPI" src="https://img.shields.io/pypi/v/operandi.svg">
+  </a>
+  <a href="https://pypi.org/project/operandi/">
+    <img alt="Python versions" src="https://img.shields.io/pypi/pyversions/operandi.svg">
+  </a>
+  <a href="https://pypi.org/project/operandi/">
+    <img alt="Downloads" src="https://img.shields.io/pypi/dm/operandi.svg">
+  </a>
 </p>
 
 provides typed command parameters, environment defaults, validation, prompts and Bash
